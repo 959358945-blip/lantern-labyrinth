@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a maze you light as you go</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage">
+    <canvas id="game" width="920" height="760" aria-label="Lantern Labyrinth maze"></canvas>
+    <div id="banner" class="hidden">
+      <div id="banner-card">
+        <p id="banner-kicker">LANTERN LABYRINTH</p>
+        <h1 id="banner-title">Light the way out</h1>
+        <p id="banner-text"></p>
+        <div id="banner-stats"></div>
+        <div id="level-grid"></div>
+        <div id="banner-actions"></div>
+        <p id="banner-keys">Move <b>W A S D</b> / arrows · Click a corridor to walk there ·
+          <b>Space</b> flare · <b>H</b> hint thread · <b>P</b> pause · <b>R</b> restart · <b>M</b> sound</p>
+      </div>
+    </div>
+    <div id="toast" class="hidden"></div>
+  </section>
+
+  <aside id="panel">
+    <header>
+      <div id="lamp-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h2>Lantern<br>Labyrinth</h2>
+        <p id="level-name">Level 1 · First Glow</p>
+      </div>
+    </header>
+
+    <div id="objective">
+      <span id="objective-icon">✦</span>
+      <p id="objective-text">Find the glowing exit gate.</p>
+    </div>
+
+    <div id="stats">
+      <div class="stat"><label>TIME</label><strong id="stat-time">0:00.0</strong></div>
+      <div class="stat"><label>STEPS</label><strong id="stat-steps">0</strong></div>
+      <div class="stat"><label>MAP LIT</label><strong id="stat-map">0%</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="stat-score">0</strong></div>
+    </div>
+
+    <div id="inventory">
+      <div class="item" id="item-key"><span class="glyph key-glyph">⚷</span><div><label>BRASS KEY</label><strong id="inv-key">not yet</strong></div></div>
+      <div class="item"><span class="glyph">✦</span><div><label>FIREFLIES</label><strong id="inv-fireflies">0 / 5</strong></div></div>
+      <div class="item"><span class="glyph">♥</span><div><label>HEARTS</label><strong id="inv-hearts">♥♥♥</strong></div></div>
+      <div class="item"><span class="glyph">➤</span><div><label>HINT THREAD</label><strong id="inv-hints">3 left</strong></div></div>
+    </div>
+
+    <div id="map-box">
+      <div id="map-head"><span>YOUR MAP — IT FILLS AS YOU EXPLORE</span><span id="map-pct">0%</span></div>
+      <canvas id="minimap" width="300" height="228" aria-label="Explored maze map"></canvas>
+      <div id="legend">
+        <span><i class="dot you"></i>you</span>
+        <span><i class="dot exit"></i>exit</span>
+        <span><i class="dot key"></i>key</span>
+        <span><i class="dot fly"></i>firefly</span>
+        <span><i class="dot wisp"></i>shadow wisp</span>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-flare" type="button">☀ Flare <kbd>Space</kbd></button>
+      <button id="btn-hint" type="button">➤ Hint thread <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">❚❚ Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="btn-menu" type="button">☰ Levels</button>
+      <button id="btn-sound" type="button">♪ Sound on</button>
+    </div>
+
+    <p id="howto">
+      Your lantern lights only a few corridors — the rest is memory. Every corridor you
+      see is inked onto your map. Dead ends cost time, thorns cost seconds, and shadow
+      wisps patrol the dark: touch one and you lose a heart. Spend a firefly on a
+      <b>flare</b> to flood the maze with light, or pull the <b>hint thread</b> to glimpse
+      the true path. Click any lit corridor and you will walk there yourself.
+    </p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
